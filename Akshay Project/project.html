@@ -1,177 +1,149 @@
 <!DOCTYPE html>
 
-<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>TextVault | Text Management System</title>
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>TextVault - Text Management System</title>
 
-<style> * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; } body { background: #f1f5f9; color: #1e293b; } /* LOGIN AND REGISTER */ .auth-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1d4ed8, #7c3aed); padding: 20px; } .auth-box { background: white; width: 100%; max-width: 420px; padding: 35px; border-radius: 18px; box-shadow: 0 15px 40px rgba(0,0,0,.2); } .logo { text-align: center; font-size: 30px; font-weight: bold; color: #2563eb; margin-bottom: 10px; } .subtitle { text-align: center; color: #64748b; margin-bottom: 25px; } .auth-box h2 { margin-bottom: 15px; } input, textarea { width: 100%; padding: 14px; margin: 9px 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; outline: none; } input:focus, textarea:focus { border-color: #2563eb; } button { cursor: pointer; border: none; padding: 12px 18px; border-radius: 8px; font-size: 15px; transition: .2s; } .primary { width: 100%; background: #2563eb; color: white; margin-top: 12px; } .primary:hover { background: #1d4ed8; } .switch { text-align: center; margin-top: 20px; color: #64748b; } .switch span { color: #2563eb; font-weight: bold; cursor: pointer; } /* DASHBOARD */ #dashboard { display: none; } .navbar { background: white; padding: 18px 7%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.06); } .navbar h2 { color: #2563eb; } .logout { background: #ef4444; color: white; } .logout:hover { background: #dc2626; } .container { max-width: 1100px; margin: 35px auto; padding: 0 20px; } .welcome { margin-bottom: 25px; } .welcome h1 { font-size: 30px; margin-bottom: 8px; } .welcome p { color: #64748b; } .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 20px; margin-bottom: 25px; } .stat-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,.05); } .stat-card p { color: #64748b; } .stat-card h2 { font-size: 30px; color: #2563eb; margin-top: 10px; } .card { background: white; padding: 25px; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 3px 12px rgba(0,0,0,.05); } .card h2 { margin-bottom: 18px; } textarea { min-height: 130px; resize: vertical; } .save-btn { background: #2563eb; color: white; width: 100%; margin-top: 10px; } .cancel-btn { background: #64748b; color: white; width: 100%; margin-top: 10px; } .search { margin-bottom: 15px; } .entry { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 9px; margin-bottom: 15px; overflow-wrap: anywhere; } .entry h3 { margin-bottom: 10px; color: #1e293b; } .entry p { color: #475569; white-space: pre-wrap; line-height: 1.7; } .entry small { display: block; color: #94a3b8; margin: 12px 0; } .edit-btn { background: #f59e0b; color: white; margin-right: 7px; } .delete-btn { background: #ef4444; color: white; } .empty { text-align: center; padding: 30px; color: #94a3b8; } .footer { text-align: center; padding: 25px; color: #94a3b8; } @media(max-width:600px) { .navbar { padding: 15px; } .welcome h1 { font-size: 24px; } .auth-box { padding: 25px; } } </style>
+<style> * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; } body { background: #f1f5f9; color: #1e293b; } button { border: none; padding: 12px 18px; border-radius: 8px; cursor: pointer; font-size: 15px; } input, textarea { width: 100%; padding: 13px; margin: 9px 0; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; font-size: 15px; } input:focus, textarea:focus { border-color: #2563eb; } .page { display: none; } .page.active { display: block; } /* AUTHENTICATION */ .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#2563eb,#7c3aed); padding: 20px; } .auth-box { width: 100%; max-width: 420px; padding: 35px; background: white; border-radius: 18px; box-shadow: 0 15px 40px rgba(0,0,0,.2); } .logo { text-align: center; font-size: 30px; font-weight: bold; color: #2563eb; margin-bottom: 10px; } .subtitle { text-align: center; color: #64748b; margin-bottom: 25px; } .auth-box h2 { margin-bottom: 15px; } .primary { background: #2563eb; color: white; width: 100%; margin-top: 12px; } .switch { text-align: center; margin-top: 20px; color: #64748b; } .switch span { color: #2563eb; font-weight: bold; cursor: pointer; } .forgot { text-align: right; color: #2563eb; cursor: pointer; font-size: 14px; margin-top: 8px; } .password-wrap { position: relative; } .password-wrap input { padding-right: 55px; } .eye-btn { position: absolute; right: 5px; top: 17px; background: transparent; padding: 9px; font-size: 18px; } /* NAVBAR */ .navbar { background: white; padding: 18px 7%; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,.06); } .navbar h2 { color: #2563eb; } .nav-actions { display: flex; gap: 10px; } .logout { background: #ef4444; color: white; } .back { background: #64748b; color: white; } /* MAIN CONTENT */ .container { max-width: 1100px; margin: 35px auto; padding: 0 20px; } .welcome { margin-bottom: 25px; } .welcome h1 { font-size: 30px; margin-bottom: 8px; } .welcome p { color: #64748b; } /* STATISTICS */ .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 20px; margin-bottom: 25px; } .stat-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,.05); } .stat-card p { color: #64748b; } .stat-card h2 { font-size: 30px; color: #2563eb; margin-top: 10px; } /* CARDS */ .card { background: white; padding: 25px; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 3px 12px rgba(0,0,0,.05); } .card h2 { margin-bottom: 18px; } textarea { min-height: 150px; resize: vertical; } .save-btn { width: 100%; background: #2563eb; color: white; margin-top: 10px; } .delete-btn { background: #ef4444; color: white; } .edit-btn { background: #f59e0b; color: white; margin-right: 7px; } .cancel-btn { background: #64748b; color: white; width: 100%; margin-top: 10px; } .secondary-btn { width: 100%; background: #7c3aed; color: white; margin-top: 10px; } /* TEXT ENTRIES */ .entry { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 9px; margin-bottom: 15px; overflow-wrap: anywhere; } .entry h3 { margin-bottom: 10px; } .entry p { color: #475569; line-height: 1.7; white-space: pre-wrap; } .entry small { display: block; color: #94a3b8; margin: 12px 0; } .empty { text-align: center; padding: 30px; color: #94a3b8; } .footer { text-align: center; padding: 25px; color: #94a3b8; } .message { color: #dc2626; font-size: 14px; margin-top: 8px; min-height: 18px; } @media(max-width:600px) { .auth-box { padding: 25px; } .navbar { padding: 15px; } .welcome h1 { font-size: 24px; } .nav-actions button { padding: 10px; } } </style>
 
 </head>
 
 <body>
 
-<!-- AUTHENTICATION SCREEN -->
+<!-- LOGIN PAGE -->
 
-<div class="auth-container" id="authPage">
+<section id="loginPage" class="page active"> <div class="auth-page"> <div class="auth-box">
 
-<div class="auth-box">
+<div class="logo">📝 TextVault</div> <p class="subtitle">Your Personal Text Management System</p>
 
-    <div class="logo">📝 TextVault</div>
+<h2>Welcome Back!</h2>
 
-    <p class="subtitle">Your Personal Text Management System</p>
+<input type="email" id="loginEmail" placeholder="Enter Email">
 
-    <!-- LOGIN -->
+<div class="password-wrap"> <input type="password" id="loginPassword" placeholder="Enter Password"> <button type="button" class="eye-btn" onclick="togglePassword('loginPassword',this)">👁️</button> </div>
 
-    <div id="loginForm">
+<div class="forgot" onclick="showPage('forgotPage')"> Forgot Password? </div>
 
-        <h2>Welcome Back!</h2>
+<button class="primary" onclick="login()">Login</button>
 
-        <input type="email" id="loginEmail"
-        placeholder="Enter Email">
+<p id="loginMessage" class="message"></p>
 
-        <input type="password" id="loginPassword"
-        placeholder="Enter Password">
+<div class="switch"> Don't have an account? <span onclick="showPage('registerPage')">Register Now</span> </div>
 
-        <button class="primary" onclick="login()">
-            Login
-        </button>
+</div> </div> </section>
 
-        <div class="switch">
-            Don't have an account?
-            <span onclick="showRegister()">Register Now</span>
-        </div>
+<!-- REGISTER PAGE -->
 
-    </div>
+<section id="registerPage" class="page"> <div class="auth-page"> <div class="auth-box">
 
-    <!-- REGISTER -->
+<div class="logo">📝 TextVault</div> <p class="subtitle">Create Your Personal Account</p>
 
-    <div id="registerForm" style="display:none">
+<h2>Create Account</h2>
 
-        <h2>Create Your Account</h2>
+<input type="text" id="regName" placeholder="Full Name">
 
-        <input type="text" id="regName"
-        placeholder="Full Name">
+<input type="email" id="regEmail" placeholder="Email Address">
 
-        <input type="email" id="regEmail"
-        placeholder="Email Address">
+<div class="password-wrap"> <input type="password" id="regPassword" placeholder="Create Password (6+ characters)"> <button type="button" class="eye-btn" onclick="togglePassword('regPassword',this)">👁️</button> </div>
 
-        <input type="password" id="regPassword"
-        placeholder="Create Password (6+ characters)">
+<div class="password-wrap"> <input type="password" id="regConfirm" placeholder="Confirm Password"> <button type="button" class="eye-btn" onclick="togglePassword('regConfirm',this)">👁️</button> </div>
 
-        <button class="primary" onclick="register()">
-            Create Account
-        </button>
+<button class="primary" onclick="register()">Create Account</button>
 
-        <div class="switch">
-            Already have an account?
-            <span onclick="showLogin()">Login</span>
-        </div>
+<p id="registerMessage" class="message"></p>
 
-    </div>
+<div class="switch"> Already registered? <span onclick="showPage('loginPage')">Login</span> </div>
 
-</div>
+</div> </div> </section>
 
+<!-- FORGOT PASSWORD PAGE -->
 
-</div>
+<section id="forgotPage" class="page"> <div class="auth-page"> <div class="auth-box">
 
-<!-- DASHBOARD SCREEN -->
+<div class="logo">🔐 TextVault</div> <p class="subtitle">Reset your password</p>
 
-<div id="dashboard">
+<h2>Forgot Password?</h2>
 
-<div class="navbar">
+<input type="email" id="forgotEmail" placeholder="Registered Email">
 
-    <h2>📝 TextVault</h2>
+<div class="password-wrap"> <input type="password" id="newPassword" placeholder="New Password"> <button type="button" class="eye-btn" onclick="togglePassword('newPassword',this)">👁️</button> </div>
 
-    <button class="logout" onclick="logout()">
-        Logout
-    </button>
+<button class="primary" onclick="resetPassword()">Reset Password</button>
 
-</div>
+<p id="forgotMessage" class="message"></p>
+
+<div class="switch"> <span onclick="showPage('loginPage')">Back to Login</span> </div>
+
+</div> </div> </section>
+
+<!-- DASHBOARD PAGE -->
+
+<section id="dashboardPage" class="page">
+
+<div class="navbar"> <h2>📝 TextVault</h2> <button class="logout" onclick="logout()">Logout</button> </div>
 
 <div class="container">
 
-    <div class="welcome">
+<div class="welcome"> <h1 id="welcomeName">Welcome!</h1> <p>Manage and organize all your text data in one place.</p> </div>
 
-        <h1 id="welcomeName">Welcome!</h1>
+<div class="stats">
 
-        <p>Save, manage and organize your text data in one place.</p>
+<div class="stat-card"> <p>Total Saved Texts</p> <h2 id="totalEntries">0</h2> </div>
 
-    </div>
-
-    <!-- STATISTICS -->
-
-    <div class="stats">
-
-        <div class="stat-card">
-
-            <p>Total Saved Texts</p>
-
-            <h2 id="totalEntries">0</h2>
-
-        </div>
-
-        <div class="stat-card">
-
-            <p>Account Status</p>
-
-            <h2 style="font-size:22px">Active</h2>
-
-        </div>
-
-    </div>
-
-
-    <!-- ADD TEXT -->
-
-    <div class="card">
-
-        <h2 id="formHeading">➕ Add New Text</h2>
-
-        <input type="text" id="textTitle"
-        placeholder="Enter Text Title">
-
-        <textarea id="textContent"
-        placeholder="Write your text data here..."></textarea>
-
-        <button class="save-btn" id="saveButton"
-        onclick="saveText()">
-
-            Save Text
-
-        </button>
-
-        <button class="cancel-btn" id="cancelButton"
-        onclick="cancelEdit()" style="display:none">
-
-            Cancel Editing
-
-        </button>
-
-    </div>
-
-
-    <!-- VIEW SAVED TEXT -->
-
-    <div class="card">
-
-        <h2>📚 My Saved Text Data</h2>
-
-        <input type="text" id="searchBox"
-        class="search"
-        placeholder="🔍 Search saved text..."
-        oninput="displayTexts()">
-
-        <div id="textList"></div>
-
-    </div>
+<div class="stat-card"> <p>Account Status</p> <h2 style="font-size:22px">Active</h2> </div>
 
 </div>
 
-<div class="footer">
-    © 2026 TextVault | Personal Text Management System
+<div class="card"> <h2>Quick Actions</h2>
+
+<button class="save-btn" onclick="openAddPage()">➕ Add New Text</button>
+
+<button class="secondary-btn" onclick="openTextsPage()">📚 View My Texts</button>
+
 </div>
 
-
 </div>
 
-<script> // =================================== // ACCOUNT MANAGEMENT // =================================== function getUsers() { return JSON.parse( localStorage.getItem("tv_users") || "[]" ); } // SHOW REGISTER function showRegister() { document.getElementById("loginForm").style.display = "none"; document.getElementById("registerForm").style.display = "block"; } // SHOW LOGIN function showLogin() { document.getElementById("registerForm").style.display = "none"; document.getElementById("loginForm").style.display = "block"; } // REGISTER ACCOUNT function register() { let name = document.getElementById("regName").value.trim(); let email = document.getElementById("regEmail").value.trim().toLowerCase(); let password = document.getElementById("regPassword").value; if (!name || !email || !password) { alert("Please fill all fields!"); return; } if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert("Enter a valid email address!"); return; } if (password.length < 6) { alert("Password must be at least 6 characters!"); return; } let users = getUsers(); if (users.some(user => user.email === email)) { alert("Account already exists!"); return; } users.push({ name: name, email: email, password: password }); localStorage.setItem( "tv_users", JSON.stringify(users) ); alert("Registration successful! Please login."); document.getElementById("regName").value = ""; document.getElementById("regEmail").value = ""; document.getElementById("regPassword").value = ""; showLogin(); } // LOGIN ACCOUNT function login() { let email = document.getElementById("loginEmail").value.trim().toLowerCase(); let password = document.getElementById("loginPassword").value; let users = getUsers(); let user = users.find(u => u.email === email && u.password === password ); if (!user) { alert("Invalid email or password!"); return; } sessionStorage.setItem("tv_currentUser", user.email); openDashboard(); } // LOGOUT function logout() { sessionStorage.removeItem("tv_currentUser"); document.getElementById("dashboard").style.display = "none"; document.getElementById("authPage").style.display = "flex"; document.getElementById("loginPassword").value = ""; } // =================================== // DASHBOARD MANAGEMENT // =================================== function openDashboard() { let email = sessionStorage.getItem("tv_currentUser"); let user = getUsers().find(u => u.email === email); if (!user) { logout(); return; } document.getElementById("authPage").style.display = "none"; document.getElementById("dashboard").style.display = "block"; document.getElementById("welcomeName").textContent = "Welcome, " + user.name + "!"; displayTexts(); } // =================================== // TEXT DATA MANAGEMENT // =================================== // GET USER TEXT DATA function getTexts() { let email = sessionStorage.getItem("tv_currentUser"); return JSON.parse( localStorage.getItem("tv_texts_" + email) || "[]" ); } // SAVE USER TEXT DATA function storeTexts(texts) { let email = sessionStorage.getItem("tv_currentUser"); localStorage.setItem( "tv_texts_" + email, JSON.stringify(texts) ); } let editingId = null; // ADD OR UPDATE TEXT function saveText() { let title = document.getElementById("textTitle").value.trim(); let content = document.getElementById("textContent").value.trim(); if (!title || !content) { alert("Please enter both title and content!"); return; } let texts = getTexts(); if (editingId !== null) { let index = texts.findIndex(t => t.id === editingId); if (index !== -1) { texts[index].title = title; texts[index].content = content; } editingId = null; } else { texts.unshift({ id: Date.now(), title: title, content: content, date: new Date().toLocaleString() }); } storeTexts(texts); clearForm(); displayTexts(); alert("Your text has been saved successfully!"); } // DISPLAY TEXT DATA function displayTexts() { let texts = getTexts(); let search = document.getElementById("searchBox").value.toLowerCase(); let filtered = texts.filter(t => t.title.toLowerCase().includes(search) || t.content.toLowerCase().includes(search) ); document.getElementById("totalEntries").textContent = texts.length; let list = document.getElementById("textList"); list.innerHTML = ""; if (filtered.length === 0) { list.innerHTML = '<div class="empty">No saved text found. Add your first text above!</div>'; return; } filtered.forEach(t => { let entry = document.createElement("div"); entry.className = "entry"; let heading = document.createElement("h3"); heading.textContent = t.title; let paragraph = document.createElement("p"); paragraph.textContent = t.content; let date = document.createElement("small"); date.textContent = "Saved: " + (t.date || "Previously saved"); let editButton = document.createElement("button"); editButton.className = "edit-btn"; editButton.textContent = "✏️ Edit"; editButton.onclick = function() { editText(t.id); }; let deleteButton = document.createElement("button"); deleteButton.className = "delete-btn"; deleteButton.textContent = "🗑 Delete"; deleteButton.onclick = function() { deleteText(t.id); }; entry.appendChild(heading); entry.appendChild(paragraph); entry.appendChild(date); entry.appendChild(editButton); entry.appendChild(deleteButton); list.appendChild(entry); }); } // EDIT TEXT function editText(id) { let texts = getTexts(); let text = texts.find(t => t.id === id); if (!text) return; document.getElementById("textTitle").value = text.title; document.getElementById("textContent").value = text.content; editingId = id; document.getElementById("formHeading").textContent = "✏️ Edit Your Text"; document.getElementById("saveButton").textContent = "Update Text"; document.getElementById("cancelButton").style.display = "block"; window.scrollTo({ top: 0, behavior: "smooth" }); } // DELETE TEXT function deleteText(id) { let confirmDelete = confirm( "Are you sure you want to delete this text?" ); if (!confirmDelete) return; let texts = getTexts().filter(t => t.id !== id); storeTexts(texts); displayTexts(); } // CLEAR FORM function clearForm() { document.getElementById("textTitle").value = ""; document.getElementById("textContent").value = ""; document.getElementById("formHeading").textContent = "➕ Add New Text"; document.getElementById("saveButton").textContent = "Save Text"; document.getElementById("cancelButton").style.display = "none"; } // CANCEL EDITING function cancelEdit() { editingId = null; clearForm(); } // =================================== // SESSION RESTORE // =================================== window.onload = function() { if (sessionStorage.getItem("tv_currentUser")) { openDashboard(); } }; </script>
+<div class="footer">© 2026 TextVault</div> </section>
+
+<!-- ADD / EDIT TEXT PAGE -->
+
+<section id="addPage" class="page">
+
+<div class="navbar"> <h2>📝 TextVault</h2> <button class="back" onclick="goDashboard()">← Dashboard</button> </div>
+
+<div class="container"> <div class="card">
+
+<h2 id="editorHeading">➕ Add New Text</h2>
+
+<input type="text" id="textTitle" placeholder="Enter Text Title">
+
+<textarea id="textContent" placeholder="Write your text here..."></textarea>
+
+<button class="save-btn" id="saveButton" onclick="saveText()">Save Text</button>
+
+<button class="cancel-btn" onclick="goDashboard()">Cancel</button>
+
+</div> </div> </section>
+
+<!-- MY TEXTS PAGE -->
+
+<section id="textsPage" class="page">
+
+<div class="navbar"> <h2>📝 TextVault</h2>
+
+<div class="nav-actions"> <button class="back" onclick="goDashboard()">← Dashboard</button> <button class="logout" onclick="logout()">Logout</button> </div> </div>
+
+<div class="container"> <div class="card">
+
+<h2>📚 My Saved Text Data</h2>
+
+<input type="text" id="searchBox" placeholder="🔍 Search text..." oninput="displayTexts()">
+
+<div id="textList"></div>
+
+</div> </div>
+
+</section>
+
+<script> /* ========================== DATABASE ========================== */ const DB_NAME = "TextVaultDatabase"; let db = null; function initDatabase() { return new Promise((resolve,reject) => { const request = indexedDB.open(DB_NAME,1); request.onupgradeneeded = event => { const database = event.target.result; if(!database.objectStoreNames.contains("users")) { database.createObjectStore("users",{keyPath:"email"}); } if(!database.objectStoreNames.contains("texts")) { const store = database.createObjectStore("texts",{ keyPath:"id", autoIncrement:true }); store.createIndex("email","email",{unique:false}); } }; request.onsuccess = event => { db = event.target.result; resolve(); }; request.onerror = () => reject(request.error); }); } function dbAction(storeName,mode,action) { return new Promise((resolve,reject) => { const transaction = db.transaction(storeName,mode); const store = transaction.objectStore(storeName); const request = action(store); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); }); } function getUser(email) { return dbAction("users","readonly",store => store.get(email)); } function addUser(user) { return dbAction("users","readwrite",store => store.add(user)); } function getAllTexts() { return dbAction("texts","readonly",store => store.getAll()); } function addText(text) { return dbAction("texts","readwrite",store => store.add(text)); } function updateText(text) { return dbAction("texts","readwrite",store => store.put(text)); } function removeText(id) { return dbAction("texts","readwrite",store => store.delete(id)); } /* ========================== PAGE NAVIGATION ========================== */ function showPage(id) { document.querySelectorAll(".page").forEach(page => { page.classList.remove("active"); }); document.getElementById(id).classList.add("active"); window.scrollTo(0,0); } /* ========================== SHOW / HIDE PASSWORD ========================== */ function togglePassword(id,button) { const input = document.getElementById(id); if(input.type === "password") { input.type = "text"; button.textContent = "🙈"; } else { input.type = "password"; button.textContent = "👁️"; } } /* ========================== PASSWORD HASHING ========================== */ async function hashPassword(password,salt) { const encoder = new TextEncoder(); const key = await crypto.subtle.importKey( "raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"] ); const result = await crypto.subtle.deriveBits({ name:"PBKDF2", salt:salt, iterations:100000, hash:"SHA-256" },key,256); return Array.from(new Uint8Array(result)) .map(b=>b.toString(16).padStart(2,"0")) .join(""); } /* ========================== REGISTER ========================== */ async function register() { const name = document.getElementById("regName").value.trim(); const email = document.getElementById("regEmail").value.trim().toLowerCase(); const password = document.getElementById("regPassword").value; const confirm = document.getElementById("regConfirm").value; const message = document.getElementById("registerMessage"); message.textContent = ""; if(!name || !email || !password || !confirm) { message.textContent = "Please fill all fields."; return; } if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { message.textContent = "Enter a valid email."; return; } if(password.length < 6) { message.textContent = "Password must contain 6 characters."; return; } if(password !== confirm) { message.textContent = "Passwords do not match."; return; } try { const existing = await getUser(email); if(existing) { message.textContent = "Account already exists."; return; } const salt = crypto.getRandomValues(new Uint8Array(16)); const passwordHash = await hashPassword(password,salt); const saltString = Array.from(salt) .map(b=>b.toString(16).padStart(2,"0")) .join(""); await addUser({ name, email, passwordHash, salt:saltString }); alert("Account created successfully! Please login."); document.getElementById("regName").value = ""; document.getElementById("regEmail").value = ""; document.getElementById("regPassword").value = ""; document.getElementById("regConfirm").value = ""; showPage("loginPage"); } catch(error) { console.error(error); message.textContent = "Registration failed. Try again."; } } /* ========================== LOGIN ========================== */ async function login() { const email = document.getElementById("loginEmail").value.trim().toLowerCase(); const password = document.getElementById("loginPassword").value; const message = document.getElementById("loginMessage"); message.textContent = ""; if(!email || !password) { message.textContent = "Enter email and password."; return; } try { const user = await getUser(email); if(!user) { message.textContent = "Account not found."; return; } const salt = new Uint8Array( user.salt.match(/.{2}/g).map(x=>parseInt(x,16)) ); const passwordHash = await hashPassword(password,salt); if(passwordHash !== user.passwordHash) { message.textContent = "Incorrect password."; return; } currentUser = user; sessionStorage.setItem("tv_currentUser",email); openDashboard(); } catch(error) { console.error(error); message.textContent = "Login failed."; } } /* ========================== FORGOT PASSWORD ========================== */ async function resetPassword() { const email = document.getElementById("forgotEmail").value.trim().toLowerCase(); const password = document.getElementById("newPassword").value; const message = document.getElementById("forgotMessage"); message.textContent = ""; if(!email || !password) { message.textContent = "Fill both fields."; return; } if(password.length < 6) { message.textContent = "Password must be at least 6 characters."; return; } try { const user = await getUser(email); if(!user) { message.textContent = "Account not found."; return; } const salt = crypto.getRandomValues(new Uint8Array(16)); user.salt = Array.from(salt) .map(b=>b.toString(16).padStart(2,"0")) .join(""); user.passwordHash = await hashPassword(password,salt); await dbAction("users","readwrite",store=>store.put(user)); alert("Password updated successfully!"); document.getElementById("forgotEmail").value = ""; document.getElementById("newPassword").value = ""; showPage("loginPage"); } catch(error) { console.error(error); message.textContent = "Password reset failed."; } } /* ========================== SESSION ========================== */ let currentUser = null; let editingId = null; async function openDashboard() { if(!currentUser) return; document.getElementById("welcomeName").textContent = "Welcome, " + currentUser.name + "!"; showPage("dashboardPage"); await updateCounter(); } function logout() { currentUser = null; editingId = null; sessionStorage.removeItem("tv_currentUser"); document.getElementById("loginPassword").value = ""; document.getElementById("loginEmail").value = ""; clearEditor(); showPage("loginPage"); } /* ========================== ADD TEXT PAGE ========================== */ function openAddPage() { editingId = null; clearEditor(); showPage("addPage"); } function clearEditor() { document.getElementById("textTitle").value = ""; document.getElementById("textContent").value = ""; document.getElementById("editorHeading").textContent = "➕ Add New Text"; document.getElementById("saveButton").textContent = "Save Text"; editingId = null; } /* ========================== SAVE TEXT ========================== */ async function saveText() { const title = document.getElementById("textTitle").value.trim(); const content = document.getElementById("textContent").value.trim(); if(!title || !content) { alert("Please enter title and content."); return; } if(!currentUser) { alert("Please login first."); return; } try { if(editingId !== null) { const texts = await getAllTexts(); const text = texts.find(t => t.id === editingId && t.email === currentUser.email ); if(!text) { alert("Text not found."); return; } text.title = title; text.content = content; text.date = new Date().toLocaleString(); await updateText(text); alert("Text updated successfully!"); } else { await addText({ email:currentUser.email, title, content, date:new Date().toLocaleString() }); alert("Text saved successfully!"); } clearEditor(); await updateCounter(); await displayTexts(); showPage("textsPage"); } catch(error) { console.error(error); alert("Unable to save text."); } } /* ========================== DISPLAY TEXTS ========================== */ async function openTextsPage() { document.getElementById("searchBox").value = ""; await displayTexts(); showPage("textsPage"); } async function displayTexts() { if(!currentUser) return; const list = document.getElementById("textList"); const search = document.getElementById("searchBox").value.toLowerCase(); list.innerHTML = ""; try { const allTexts = await getAllTexts(); const texts = allTexts.filter(t => t.email === currentUser.email && ( t.title.toLowerCase().includes(search) || t.content.toLowerCase().includes(search) ) ); texts.sort((a,b)=>b.id-a.id); if(texts.length === 0) { list.innerHTML = '<div class="empty">No saved text found.</div>'; return; } texts.forEach(t => { const entry = document.createElement("div"); entry.className = "entry"; const heading = document.createElement("h3"); heading.textContent = t.title; const paragraph = document.createElement("p"); paragraph.textContent = t.content; const date = document.createElement("small"); date.textContent = "Saved: " + t.date; const edit = document.createElement("button"); edit.className = "edit-btn"; edit.textContent = "✏️ Edit"; edit.onclick = () => editText(t.id); const del = document.createElement("button"); del.className = "delete-btn"; del.textContent = "🗑 Delete"; del.onclick = () => deleteText(t.id); entry.appendChild(heading); entry.appendChild(paragraph); entry.appendChild(date); entry.appendChild(edit); entry.appendChild(del); list.appendChild(entry); }); } catch(error) { console.error(error); list.textContent = "Unable to load texts."; } } /* ========================== EDIT TEXT ========================== */ async function editText(id) { try { const texts = await getAllTexts(); const text = texts.find(t => t.id === id && t.email === currentUser.email ); if(!text) { alert("Text not found."); return; } editingId = id; document.getElementById("textTitle").value = text.title; document.getElementById("textContent").value = text.content; document.getElementById("editorHeading").textContent = "✏️ Edit Text"; document.getElementById("saveButton").textContent = "Update Text"; showPage("addPage"); } catch(error) { alert("Unable to edit text."); } } /* ========================== DELETE TEXT ========================== */ async function deleteText(id) { if(!confirm("Are you sure you want to delete this text?")) { return; } try { const texts = await getAllTexts(); const text = texts.find(t => t.id === id && t.email === currentUser.email ); if(!text) { alert("Text not found."); return; } await removeText(id); await displayTexts(); await updateCounter(); } catch(error) { alert("Unable to delete text."); } } /* ========================== DASHBOARD ========================== */ async function updateCounter() { if(!currentUser) return; const texts = await getAllTexts(); const count = texts.filter(t => t.email === currentUser.email ).length; document.getElementById("totalEntries").textContent = count; } function goDashboard() { clearEditor(); openDashboard(); } /* ========================== APPLICATION START ========================== */ async function startApp() { try { if(!window.indexedDB || !window.crypto || !crypto.subtle) { throw new Error("Browser storage or cryptography unavailable."); } await initDatabase(); const email = sessionStorage.getItem("tv_currentUser"); if(email) { const user = await getUser(email); if(user) { currentUser = user; await openDashboard(); return; } } showPage("loginPage"); } catch(error) { console.error(error); alert( "Unable to initialize TextVault. Please open it in an updated browser using localhost or HTTPS." ); } } startApp(); </script>
 
 </body> </html>
